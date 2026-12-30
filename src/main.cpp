@@ -6,21 +6,18 @@ int main() {
   std::cout << std::unitbuf;
   std::cerr << std::unitbuf;
 
-  
+  // Capture the user's command
+  std::string command {};
 
   while (true) {
     std::cout << "$ ";
 
-    // Capture the user's command
-    std::string command {};
-
-    if (std::getline(std::cin, command)) {
-        std::cout << command << ": command not found\n";
-    } 
-    else {
-        // This takes effect at the end of input (Ctrl+D)
-        break;
+    // Exit the loop on Ctrl+D (EOF) or input error
+    if (!std::getline(std::cin, command)) {
+      break;
     }
+
+    std::cout << command << ": command not found\n";
   }
 
 }
