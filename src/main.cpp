@@ -17,6 +17,10 @@ int main() {
       break;
     }
 
+    if (command == "exit") {
+      break;
+    }
+
     std::cout << command << ": command not found\n";
   }
 
