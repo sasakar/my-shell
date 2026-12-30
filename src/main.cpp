@@ -6,13 +6,21 @@ int main() {
   std::cout << std::unitbuf;
   std::cerr << std::unitbuf;
 
-  std::cout << "$ ";
+  
 
-  // Capture the user's command
-  std::string command {};
+  while (true) {
+    std::cout << "$ ";
 
-  if (std::getline(std::cin, command)) {
-    std::cout << command << ": command not found\n";
+    // Capture the user's command
+    std::string command {};
+
+    if (std::getline(std::cin, command)) {
+        std::cout << command << ": command not found\n";
+    } 
+    else {
+        // This takes effect at the end of input (Ctrl+D)
+        break;
+    }
   }
 
 }
