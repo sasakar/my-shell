@@ -38,6 +38,10 @@ int main() {
     args = splitWhitespace(command);
     auto length { std::ssize(args) };
 
+    if (!length) {
+      continue;
+    }
+
     if (args[0] == "exit") {
       break;
     }
