@@ -1,13 +1,28 @@
 #include <iostream>
 #include <string>
+#include <sstream>
+#include <vector>
+
+std::vector<std::string> splitWhitespace(const std::string& input) {
+  std::istringstream stream {input};
+  std::vector<std::string> tokens {};
+  std::string word {};
+
+  while (stream >> word) {
+    tokens.push_back(word);
+  }
+
+  return tokens;
+}
 
 int main() {
   // Flush after every std::cout / std::cerr
   std::cout << std::unitbuf;
   std::cerr << std::unitbuf;
 
-  // Capture the user's command
+  // User's command
   std::string command {};
+  std::vector<std::string> args {};
 
   while (true) {
     std::cout << "$ ";
@@ -17,8 +32,26 @@ int main() {
       break;
     }
 
-    if (command == "exit") {
+    args = splitWhitespace(command);
+    auto length { std::ssize(args) };
+
+    if (args[0] == "exit") {
       break;
+    }
+
+    if (args[0] == "echo") {
+      for (int i = 1; i < length; i++) {
+        // Add a space before every token after the first to avoid 
+        // leading/trailing spaces
+        if (i > 1) {
+          std::cout << " ";
+        }
+
+        std::cout << args.data()[i];
+      }
+
+      std::cout << "\n";
+      continue;
     }
 
     std::cout << command << ": command not found\n";
