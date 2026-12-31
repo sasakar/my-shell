@@ -62,18 +62,20 @@ int main() {
     }
 
     if (args[0] == "type") {
-      if (std::find(builtins.begin(), builtins.end(), args[1]) 
+      for (int i = 1; i < length; i++) {
+        if (std::find(builtins.begin(), builtins.end(), args[i]) 
           != builtins.end()) {
-            std::cout << args[1] << " is a shell builtin\n";
-      }
-      else {
-        std::cout << args[1] << ": not found\n";
+            std::cout << args[i] << " is a shell builtin\n";
+        }
+        else {
+          std::cout << args[i] << ": not found\n";
+        }
       }
 
       continue;
     }
 
-    std::cout << command << ": command not found\n";
+    std::cout << args[0] << ": command not found\n";
   }
 
 }
