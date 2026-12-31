@@ -2,6 +2,7 @@
 #include <string>
 #include <sstream>
 #include <vector>
+#include <algorithm>
 
 std::vector<std::string> splitWhitespace(const std::string& input) {
   std::istringstream stream {input};
@@ -23,6 +24,8 @@ int main() {
   // User's command
   std::string command {};
   std::vector<std::string> args {};
+
+  std::vector<std::string> builtins {"exit", "echo", "type"};
 
   while (true) {
     std::cout << "$ ";
@@ -51,6 +54,18 @@ int main() {
       }
 
       std::cout << "\n";
+      continue;
+    }
+
+    if (args[0] == "type") {
+      if (std::find(builtins.begin(), builtins.end(), args[1]) 
+          != builtins.end()) {
+            std::cout << args[1] << " is a shell builtin\n";
+      }
+      else {
+        std::cout << args[1] << ": not found\n";
+      }
+
       continue;
     }
 
